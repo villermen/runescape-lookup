@@ -26,10 +26,6 @@
                     href="{{ path('lookup_player', { game: lookup.oldSchool ? 'rs3' : 'osrs', name: lookup.player.name }) }}"
                 >{{ lookup.oldSchool ? 'RS3' : 'OSRS' }}</a>
             {% endif %}
-            {% if not lookup.oldSchool %}
-                |
-                <a href="{{ lookup.player.runeMetricsUrl }}">RuneMetrics</a>
-            {% endif %}
             {% if not lookup.tracked and not app_readonly %}
                 |
                 <a
