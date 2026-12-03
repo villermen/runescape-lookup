@@ -23,7 +23,6 @@ use Villermen\RuneScape\HighScore\HighScoreComparison;
 use Villermen\RuneScape\HighScore\OsrsHighScore;
 use Villermen\RuneScape\HighScore\Rs3HighScore;
 use Villermen\RuneScape\Player;
-use Villermen\RuneScape\PlayerData\RuneMetricsData;
 use Villermen\RuneScape\Service\PlayerDataFetcher;
 
 class LookupService
@@ -52,14 +51,12 @@ class LookupService
         } catch (FetchFailedException) {
         }
 
-        // Always check RuneMetrics for RS3 players because it contains activity feed.
+        // Check adventurer's log for RS3 players because it contains activity feed and capitalized name.
         if (!$oldSchool) {
             try {
-                $runeMetrics = $this->playerDataFetcher->fetchRuneMetrics($player);
-                // Use RuneMetrics as fallback (index_lite includes activities).
-                $highScore = $highScore ?? $runeMetrics->highScore;
-                $activityFeed = $runeMetrics->activityFeed;
-                $displayName = $runeMetrics->displayName;
+                $adventurersLog = $this->playerDataFetcher->fetchAdventurersLog($player);
+                $activityFeed = $adventurersLog->activityFeed;
+                $displayName = $adventurersLog->displayName;
             } catch (FetchFailedException) {
             }
         }
@@ -193,19 +190,9 @@ class LookupService
 
         /** @var Rs3HighScore|null $rs3HighScore */
         $rs3HighScore = null;
-        /** @var RuneMetricsData|null $runeMetrics */
-        $runeMetrics = null;
         for ($i = 0; !$rs3HighScore && $i < $maxTries; $i++) {
             try {
                 $rs3HighScore = $this->playerDataFetcher->fetchIndexLite($player->getPlayer(), oldSchool: false);
-            } catch (FetchFailedException) {
-            }
-        }
-        for ($i = 0; !$rs3HighScore && $i < $maxTries; $i++) {
-            try {
-                $runeMetrics = $this->playerDataFetcher->fetchRuneMetrics($player->getPlayer());
-                $rs3HighScore = $runeMetrics->highScore;
-                break;
             } catch (FetchFailedException) {
             }
         }
@@ -245,11 +232,6 @@ class LookupService
                 highScore: $osrsHighScore,
             );
             $this->entityManager->persist($trackedHighScore);
-        }
-
-        // Fix player name.
-        if ($runeMetrics && $runeMetrics->displayName !== $player->getName()) {
-            $player->setName($runeMetrics->displayName);
         }
 
         // Update records.
@@ -322,7 +304,7 @@ class LookupService
             throw new \LogicException('Tracked activity feed can\'t be updated in readonly mode.');
         }
 
-        $liveFeed = $this->playerDataFetcher->fetchRuneMetrics($player->getPlayer())->activityFeed;
+        $liveFeed = $this->playerDataFetcher->fetchAdventurersLog($player->getPlayer())->activityFeed;
         $latestTrackedItem = $this->trackedActivityFeedItemRepository->findLast($player);
 
         // Obtain and persist all newly discovered activity feed items

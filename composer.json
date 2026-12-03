@@ -8,24 +8,24 @@
         "ext-ctype": "*",
         "ext-iconv": "*",
         "beberlei/doctrineextensions": "^1.5",
-        "doctrine/dbal": "^4.5.0",
-        "doctrine/doctrine-bundle": "^2.19.1",
+        "doctrine/dbal": "^4.6.0",
+        "doctrine/doctrine-bundle": "^2.19.4",
         "doctrine/doctrine-migrations-bundle": "^3.7.1",
-        "doctrine/orm": "^3.7.5",
+        "doctrine/orm": "^3.8.0",
         "symfony/apache-pack": "^1.0.1",
         "symfony/asset": "7.4.*",
         "symfony/console": "7.4.*",
         "symfony/dotenv": "7.4.*",
-        "symfony/flex": "^2.11",
+        "symfony/flex": "^2.12",
         "symfony/framework-bundle": "7.4.*",
         "symfony/lock": "7.4.*",
         "symfony/runtime": "7.4.*",
         "symfony/twig-bundle": "7.4.*",
         "symfony/yaml": "7.4.*",
-        "twig/extra-bundle": "^2.12|^3.29.0",
-        "twig/html-extra": "^3.29.0",
-        "twig/twig": "^2.12|^3.30.0",
-        "villermen/runescape-lookup-commons": "^6.2.6"
+        "twig/extra-bundle": "^2.12|^3.31.0",
+        "twig/html-extra": "^3.31.1",
+        "twig/twig": "^2.12|^3.31.1",
+        "villermen/runescape-lookup-commons": "^7.0.0"
     },
     "config": {
         "allow-plugins": {
@@ -81,7 +81,7 @@
         }
     },
     "require-dev": {
-        "phpstan/phpstan": "^2.3.1",
+        "phpstan/phpstan": "^2.3.7",
         "symfony/stopwatch": "7.4.*",
         "symfony/web-profiler-bundle": "7.4.*"
     }
